@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>The Improbability Engine — An experiment in delivery</title>
+<meta name="description" content="An independent interactive brand experiment by Paul Browning. An elegant solution to an absurd problem.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header class="masthead">
+  <div class="wordmark"><span class="institution">INSTITUTE FOR APPLIED IMPROBABILITY</span><h1>The Improbability Engine<span class="period">.</span></h1></div>
+  <div class="edition"><span class="stamp">EXPERIMENT 001</span><span>By Paul Browning<br>Independent concept for Nash</span></div>
+</header>
+<section class="intro">
+  <p>An unnecessarily complicated way to deliver a package.</p>
+  <span class="instruction" id="instruction">Introduce a delivery disaster. Observe the results.</span>
+</section>
+<section class="instrument" aria-label="Interactive delivery simulator">
+  <div class="stage" id="stage" data-phase="idle" data-effect="none">
+    <div class="camera" id="camera">
+      <img class="machine" src="assets/engine.png" alt="Illustrated retro-industrial parcel delivery machine, with turbine, weather chamber, brass gauges, coils and a giant circular portal. A technician watches from the left.">
+      <svg class="effects" viewBox="0 0 1672 747" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="standby"><stop offset="0" stop-color="#102d29" stop-opacity=".94"/><stop offset=".78" stop-color="#142b26" stop-opacity=".87"/><stop offset="1" stop-color="#142b26" stop-opacity="0"/></radialGradient>
+          <radialGradient id="portalGlow"><stop offset="0" stop-color="#f5ffcf" stop-opacity=".9"/><stop offset=".45" stop-color="#ddff3b" stop-opacity=".55"/><stop offset="1" stop-color="#c5ea34" stop-opacity="0"/></radialGradient>
+          <radialGradient id="radarFade"><stop stop-color="#b9e2d2" stop-opacity=".07"/><stop offset="1" stop-color="#192c2a" stop-opacity=".9"/></radialGradient>
+          <clipPath id="globeClip"><circle cx="900" cy="250" r="76"/></clipPath>
+          <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <clipPath id="parcelClip"><path d="M-77 -22 -38 -36 73 -34 78 30 39 40 -77 32Z"/></clipPath>
+          <clipPath id="wheelClip"><circle cx="855" cy="471" r="70"/></clipPath>
+          <g id="parcel" clip-path="url(#parcelClip)"><image href="assets/engine.png" x="-520" y="-475" width="1672" height="941"/></g>
+        </defs>
+        <g class="idle-effects">
+          <circle cx="484" cy="183" r="32" fill="#ffcf68" class="coil-hum"/>
+          <path d="M1354 390 Q1379 378 1390 391" stroke="#edcf88" stroke-width="3" opacity=".5" fill="none"/>
+          <circle cx="1292" cy="684" r="4.5" fill="#ffbc48" class="pilot"/>
+          <circle cx="1262" cy="684" r="4" fill="#ffbc48" class="pilot second"/>
+        </g>
+        <ellipse class="portal-standby" cx="1390" cy="485" rx="112" ry="142" fill="url(#standby)"/>
+        <g class="fx weather" clip-path="url(#globeClip)">
+          <g class="weather-cloud" fill="#d6e0da" opacity=".75"><ellipse cx="850" cy="241" rx="40" ry="20"/><ellipse cx="879" cy="223" rx="31" ry="25"/><ellipse cx="922" cy="242" rx="41" ry="20"/><ellipse cx="889" cy="250" rx="45" ry="20"/></g>
+          <g stroke="#e7f2eb" stroke-width="3" opacity=".8" class="rain"><path d="M848 265l-8 19m29-19-8 19m29-19-8 19m29-19-8 19m29-19-8 19m-90 6-8 19m29-19-8 19m29-19-8 19m29-19-8 19m29-19-8 19"/></g>
+          <path class="lightning" d="M905 248l-17 28 15-5-14 26 33-35-17 6 13-22Z" fill="#fff4b1" filter="url(#glow)"/>
+        </g>
+        <g class="fx location" clip-path="url(#globeClip)">
+          <circle cx="900" cy="250" r="75" fill="#092824" opacity=".65"/>
+          <g fill="none" stroke="#e7b169" stroke-width="1.5" opacity=".85"><circle cx="900" cy="250" r="70"/><ellipse cx="900" cy="250" rx="40" ry="70"/><ellipse cx="900" cy="250" rx="12" ry="70"/><path d="M830 250H970M841 215H959M841 285H959"/></g>
+          <g class="locator"><circle cx="934" cy="215" r="6" fill="#ffca6d" filter="url(#glow)"/><path d="M920 215h28m-14-14v28" fill="none" stroke="#fff0ad"/></g>
+        </g>
+        <g class="fx routing">
+          <g clip-path="url(#wheelClip)"><image href="assets/engine.png" width="1672" height="941" class="wheel-spin"/></g>
+          <circle cx="855" cy="471" r="89" stroke="#f8bd60" stroke-width="8" stroke-dasharray="9 14" fill="none" class="rotator" filter="url(#glow)" opacity=".8"/>
+          <circle cx="855" cy="471" r="69" stroke="#f4ca87" stroke-width="2" stroke-dasharray="30 16" fill="none" class="rotator reverse"/>
+          <g class="loop-parcel"><use href="#parcel" transform="translate(855 386) scale(.42)"/></g>
+        </g>
+        <g class="fx label">
+          <path d="M481 351 442 443 592 516 632 403Z" fill="#f4c46e" opacity=".10"/>
+          <g class="scan"><path d="M473 356L573 512" stroke="#e9b449" stroke-width="6" opacity=".18"/><path d="M473 356L573 512" stroke="#fff0a0" stroke-width="2" filter="url(#glow)"/></g>
+          <g fill="none" stroke="#fce1ac" stroke-width="3"><path d="M442 449v-14h20m109 0h20v14M442 507v14h20m109 0h20v-14"/></g>
+          <text x="517" y="432" text-anchor="middle" fill="#ffedb4" font-size="13" font-family="monospace" class="label-error">LABEL NOT FOUND</text>
+        </g>
+        <g class="fx llama">
+          <circle cx="1050" cy="478" r="71" fill="#102a28" opacity=".85" stroke="#d6a764" stroke-width="2"/>
+          <g fill="none" stroke="#c9c19d" opacity=".65"><circle cx="1050" cy="478" r="50"/><circle cx="1050" cy="478" r="26"/><path d="M980 478h140m-70-70v140"/></g>
+          <g class="radar-sweep"><path d="M1050 478L1050 408A70 70 0 0 1 1110 442Z" fill="#ffc565" opacity=".5"/><path d="M1050 478V408" stroke="#ffcc74" stroke-width="2"/></g>
+          <path class="llama-shape" d="M1019 494l4-29 10 1 6 12 27 3 8-27 1-15 6 6 5-7 5 17-7 6-5 33h-7l-1-13-9 3-2 15h-7l-2-15-17-1-4 14Z" fill="#f6bd72" filter="url(#glow)"/>
+        </g>
+        <g class="fx catastrophic">
+          <circle cx="900" cy="250" r="84" fill="none" stroke="#f2a348" stroke-width="4" class="alarm-ring"/>
+          <circle cx="855" cy="471" r="99" fill="none" stroke="#f2a348" stroke-width="5" class="alarm-ring"/>
+          <circle cx="1050" cy="478" r="88" fill="none" stroke="#f2a348" stroke-width="5" class="alarm-ring"/>
+          <path d="M500 525H1150" fill="none" stroke="#f9aa57" stroke-width="5" stroke-dasharray="14 12" class="alarm-ring"/>
+        </g>
+        <g class="fx finale">
+          <ellipse cx="1390" cy="485" rx="168" ry="176" fill="url(#portalGlow)" class="portal-aura"/>
+          <g class="portal-ring" fill="none" transform="translate(1390 485)">
+            <ellipse rx="94" ry="126" stroke="#e8ff70" stroke-width="4" stroke-dasharray="73 28" filter="url(#glow)"/>
+            <ellipse rx="68" ry="95" stroke="#edffbe" stroke-width="2" stroke-dasharray="36 18" filter="url(#glow)"/>
+            <ellipse rx="34" ry="55" stroke="#d7ff30" stroke-width="4" stroke-dasharray="22 12" filter="url(#glow)"/>
+          </g>
+          <g class="travel"><use href="#parcel" transform="translate(525 475) scale(.83)"/></g>
+          
+        </g>
+      </svg>
+    </div>
+    <div class="viewfinder"><span class="view-lamp"></span><span id="cameraLabel">WIDE VIEW · STANDBY</span></div>
+    <button class="wide-button" id="wide" type="button" aria-label="Return to wide view" hidden>WIDE VIEW</button>
+    <div class="field-note" id="fieldNote" hidden><div id="noteEyebrow" class="note-eyebrow">OBSERVATION</div><h2 id="noteTitle"></h2><p id="noteText"></p></div>
+    <div class="success-banner" id="successBanner" hidden><span>DELIVERY CONFIRMED</span><h2>The world is complicated.<br>Delivery doesn’t have to be.</h2><p>One package. Zero need for the Improbability Engine.</p><strong>nash<span>.</span></strong></div>
+  </div>
+  <div class="panel">
+    <div class="panel-graphic" aria-label="Delivery disaster control panel">
+      <img src="assets/engine.png" alt="" aria-hidden="true">
+      <button class="hotspot disaster" style="--x:26.7%;--w:7.3%" data-mode="weather" aria-label="Weather delay" title="Weather delay"></button>
+      <button class="hotspot disaster" style="--x:34.1%;--w:6.8%" data-mode="location" aria-label="Wrong location" title="Wrong location"></button>
+      <button class="hotspot disaster" style="--x:40.9%;--w:6.4%" data-mode="routing" aria-label="Routing loop" title="Routing loop"></button>
+      <button class="hotspot disaster" style="--x:47.2%;--w:6.7%" data-mode="label" aria-label="Missing label" title="Missing label"></button>
+      <button class="hotspot disaster" style="--x:54%;--w:7.2%" data-mode="llama" aria-label="Llama interference" title="Llama interference"></button>
+      <button class="hotspot activate" id="activateGraphic" aria-label="Activate engine" title="Activate engine"></button>
+    </div>
+    <div class="mobile-panel" aria-label="Delivery disaster control panel">
+      <span class="mobile-label">INTRODUCE A DELIVERY DISASTER</span>
+      <div class="mobile-disasters"><button data-mode="weather">☂<span>Weather</span></button><button data-mode="location">⌖<span>Location</span></button><button data-mode="routing">↻<span>Routing loop</span></button><button data-mode="label">▤<span>Missing label</span></button><button data-mode="llama">♜<span>Llama</span></button></div>
+      <button class="mobile-activation" id="activateMobile">◉ &nbsp; ACTIVATE ENGINE</button>
+    </div>
+    <div class="diagnostics">
+      <div class="readout"><span class="small-label">CURRENT STATUS</span><span id="status" role="status" aria-live="polite">Awaiting disaster</span></div>
+      <div class="readout metrics"><span class="small-label">IMPROBABILITY</span><span id="probability">0.0%</span></div>
+      <div class="readout metrics"><span class="small-label">PARCELS DELIVERED</span><span id="delivered">000</span></div>
+      <button type="button" id="catastrophic" class="danger">⚠ Catastrophic mode</button>
+      <button type="button" id="reset" class="reset">Reset</button>
+    </div>
+  </div>
+</section>
+<footer><span>FICTIONAL APPARATUS · DEMONSTRATION ONLY</span><p>Inspired by the idea that the best solution to complexity is simplicity. An independent creative experiment for Nash; not a depiction of its product functionality.</p><span>DESIGNED BY PAUL BROWNING</span></footer>
+</main>
+<script src="engine.js"></script>
+</body>
+</html>
